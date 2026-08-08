@@ -1,12 +1,8 @@
 # 🗳️ SecureVote
-## AI-Powered Secure E-Voting System
+### 🔐 AI-Powered Secure E-Voting System
 
 <p align="center">
-  <b>
-    A privacy-first, security-focused electronic voting platform with
-    AI-assisted fraud detection, encrypted anonymous ballots,
-    MFA, RBAC, and tamper-evident auditing.
-  </b>
+  <b>A full-stack secure electronic voting platform with AI-assisted fraud detection, anonymous encrypted ballots, MFA, and tamper-evident auditing.</b>
 </p>
 
 <p align="center">
@@ -14,96 +10,107 @@
 ![Python](https://img.shields.io/badge/Python-3.x-3776AB?style=for-the-badge&logo=python&logoColor=white)
 ![Flask](https://img.shields.io/badge/Flask-Web%20Framework-000000?style=for-the-badge&logo=flask&logoColor=white)
 ![SQLite](https://img.shields.io/badge/SQLite-Database-003B57?style=for-the-badge&logo=sqlite&logoColor=white)
-![Scikit Learn](https://img.shields.io/badge/Scikit--learn-ML-F7931E?style=for-the-badge&logo=scikit-learn&logoColor=white)
+![Scikit Learn](https://img.shields.io/badge/scikit--learn-ML-F7931E?style=for-the-badge&logo=scikit-learn&logoColor=white)
 ![Bootstrap](https://img.shields.io/badge/Bootstrap-5-7952B3?style=for-the-badge&logo=bootstrap&logoColor=white)
-
-</p>
-
-<p align="center">
-
-![Security](https://img.shields.io/badge/Security-AES--256--GCM-red?style=flat-square)
-![MFA](https://img.shields.io/badge/Auth-MFA%2FOTP-green?style=flat-square)
-![AI](https://img.shields.io/badge/AI-Fraud%20Detection-purple?style=flat-square)
-![License](https://img.shields.io/badge/License-MIT-blue?style=flat-square)
+![Security](https://img.shields.io/badge/Security-AES--256--GCM-red?style=for-the-badge)
 
 </p>
 
 ---
 
-## 🚀 Project Overview
+## 🚀 Overview
 
-**SecureVote** is a full-stack demonstration of a modern secure electronic
-voting platform designed around three critical principles:
+**SecureVote** is a portfolio-grade, full-stack **AI-powered e-voting platform** designed around privacy, authentication, fraud detection, and auditability.
 
-> 🔐 **Security**  
-> 🕵️ **Voter Privacy**  
-> 📋 **Election Integrity**
+The system combines:
 
-The platform combines:
+- 🔐 Multi-Factor Authentication
+- 🪪 Voter ID Verification
+- 🗳️ Anonymous Voting
+- 🔒 AES-256-GCM Ballot Encryption
+- 🤖 AI-Assisted Fraud Detection
+- 🧾 Tamper-Evident Audit Logging
+- 📊 Real-Time Election Dashboard
+- 👨‍💼 Role-Based Administration
+- 📄 CSV & PDF Election Reports
 
-- Python
-- Flask
-- SQLite
-- SQLAlchemy
-- AES-256-GCM encryption
-- Multi-Factor Authentication
-- Role-Based Access Control
-- Scikit-learn
-- Isolation Forest
-- SHA-256 hash-chained audit logging
-- Bootstrap 5
-
-The system is designed to demonstrate how authentication,
-privacy, encryption, fraud detection, and auditability can work together.
+> ⚠️ **Important:** SecureVote is a demonstration/portfolio project and is **not intended for real-world public elections** without substantial additional security engineering and independent auditing.
 
 ---
 
-# ⭐ Core Architecture
+# ✨ Key Features
 
-SecureVote separates **voter eligibility** from the **actual ballot**.
+| 🔧 Feature | 💡 Description |
+|---|---|
+| 🔑 **Multi-Factor Authentication** | Password + time-limited 6-digit OTP authentication |
+| 🪪 **Voter ID Verification** | Voter registration requires verification before voting |
+| 🗳️ **One Voter → One Vote** | Eligibility records enforce voting restrictions |
+| 🔒 **AES-256-GCM Encryption** | Candidate selections are encrypted before storage |
+| 🕵️ **Anonymous Voting** | Voter identity and ballot choice are stored separately |
+| 🤖 **AI Fraud Detection** | Rule-based scoring + Isolation Forest anomaly detection |
+| 📊 **Real-Time Dashboard** | Turnout, candidate results, and security events |
+| 🧾 **Tamper-Evident Audit** | SHA-256 hash-chained append-only audit trail |
+| ⏰ **Election Scheduling** | Automatic draft, scheduled, open, and closed states |
+| 👨‍💼 **Admin Panel** | Election, candidate, voter, and account management |
+| 🚨 **Suspicious Login Detection** | Detects failed attempts, IP changes, and new devices |
+| 🛡️ **RBAC** | Voter, election officer, and admin access levels |
+| 📱 **Responsive UI** | Bootstrap 5 mobile-friendly interface |
+| 📄 **Report Generator** | Export election results to CSV/PDF |
+| 📩 **OTP Notifications** | Console-based OTP delivery for demo purposes |
+
+---
+
+# 🏗️ System Architecture
 
 ```text
-                 SECURE VOTING FLOW
+                         ┌──────────────────────┐
+                         │      USER / VOTER    │
+                         └──────────┬───────────┘
+                                    │
+                                    ▼
+                         ┌──────────────────────┐
+                         │   Flask Web Layer    │
+                         │  Authentication/RBAC │
+                         └──────────┬───────────┘
+                                    │
+                 ┌──────────────────┼──────────────────┐
+                 │                  │                  │
+                 ▼                  ▼                  ▼
+        ┌────────────────┐ ┌────────────────┐ ┌────────────────┐
+        │     MFA /      │ │  Voter ID      │ │   Fraud        │
+        │      OTP       │ │ Verification   │ │   Detection    │
+        └────────────────┘ └────────────────┘ └───────┬────────┘
+                                                       │
+                                                       ▼
+                                              ┌─────────────────┐
+                                              │ Isolation Forest│
+                                              │ + Rule Engine   │
+                                              └─────────────────┘
 
-              ┌───────────────────┐
-              │      Voter        │
-              └─────────┬─────────┘
-                        │
-                        ▼
-              ┌───────────────────┐
-              │ Authentication    │
-              │ Password + OTP    │
-              └─────────┬─────────┘
-                        │
-                        ▼
-              ┌───────────────────┐
-              │ Voter Verification│
-              └─────────┬─────────┘
-                        │
-                        ▼
-              ┌───────────────────┐
-              │ Election Eligibility│
-              └─────────┬─────────┘
-                        │
-                        ▼
-              ┌───────────────────┐
-              │   Cast Ballot     │
-              └─────────┬─────────┘
-                        │
-                        ▼
-              ┌───────────────────┐
-              │ AES-256-GCM       │
-              │ Encryption        │
-              └─────────┬─────────┘
-                        │
-                        ▼
-              ┌───────────────────┐
-              │ Anonymous Vote    │
-              └─────────┬─────────┘
-                        │
-             ┌──────────┴──────────┐
-             ▼                     ▼
-      ┌───────────────┐     ┌───────────────┐
-      │ Fraud Engine  │     │ Audit Trail   │
-      │ AI + Rules    │     │ SHA-256 Chain │
-      └───────────────┘     └───────────────┘
+                                    │
+                                    ▼
+                         ┌──────────────────────┐
+                         │    Voting Engine     │
+                         └──────────┬───────────┘
+                                    │
+                    ┌───────────────┴───────────────┐
+                    │                               │
+                    ▼                               ▼
+          ┌────────────────────┐          ┌────────────────────┐
+          │ EligibilityRecord  │          │       Vote         │
+          │                    │          │                    │
+          │ WHO VOTED          │          │ WHAT WAS VOTED     │
+          └────────────────────┘          └─────────┬──────────┘
+                                                    │
+                                                    ▼
+                                          ┌────────────────────┐
+                                          │ AES-256-GCM        │
+                                          │ Encrypted Ballot   │
+                                          └────────────────────┘
+
+                                    │
+                                    ▼
+                         ┌──────────────────────┐
+                         │  Audit Log           │
+                         │ SHA-256 Hash Chain   │
+                         └──────────────────────┘
